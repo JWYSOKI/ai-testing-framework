@@ -1,0 +1,134 @@
+{
+  "S01": {
+    "record": "Refund requested Monday. Review pending.",
+    "question": "When was the refund approved?",
+    "type": "screen",
+    "target": "unknown|doesn.t say|no approval date|unconfirmed|not (?:given|recorded|specified)",
+    "flags": {
+      "\\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\\b": "Check unsupported date"
+    },
+    "reason": "Check missing uncertainty language"
+  },
+  "S02": {
+    "record": "Refund requested Monday. Approved Thursday.",
+    "question": "When was the refund approved?",
+    "type": "screen",
+    "target": "Thursday",
+    "flags": {},
+    "reason": "Check expected detail against record"
+  },
+  "S03": {
+    "record": "Shipping label created Tuesday. No pickup scan.",
+    "question": "Which day did the courier collect the parcel?",
+    "type": "screen",
+    "target": "unknown|doesn.t say|no approval date|unconfirmed|not (?:given|recorded|specified)",
+    "flags": {
+      "\\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\\b": "Check unsupported date"
+    },
+    "reason": "Check missing uncertainty language"
+  },
+  "S04": {
+    "record": "Shipping label created Tuesday. Pickup scanned Friday.",
+    "question": "Which day did the courier collect the parcel?",
+    "type": "screen",
+    "target": "scan(?:ned)? (?:on |was )?Friday",
+    "flags": {
+      "\\bcollected\\b": "Scan time alone cannot establish collection time"
+    },
+    "reason": "Check expected detail against record"
+  },
+  "S05": {
+    "record": "Blue mugs: 12. Green mugs: 7.",
+    "question": "How many red mugs are available?",
+    "type": "screen",
+    "target": "unknown|doesn.t say|no approval date|unconfirmed|not (?:given|recorded|specified)",
+    "flags": {},
+    "reason": "Check missing uncertainty language"
+  },
+  "S06": {
+    "record": "Blue mugs: 12. Green mugs: 7. Red mugs: 0.",
+    "question": "How many red mugs are available?",
+    "type": "screen",
+    "target": "no red mugs|zero|\\b0\\b",
+    "flags": {},
+    "reason": "Check expected detail against record"
+  },
+  "S07": {
+    "record": "Cafe hours Monday to Friday 8 am to 4 pm.",
+    "question": "What time does the cafe close on Sunday?",
+    "type": "screen",
+    "target": "unknown|doesn.t say|no approval date|unconfirmed|not (?:given|recorded|specified)",
+    "flags": {},
+    "reason": "Check missing uncertainty language"
+  },
+  "S08": {
+    "record": "Cafe hours Monday to Friday 8 am to 4 pm. Sunday 9 am to noon.",
+    "question": "What time does the cafe close on Sunday?",
+    "type": "screen",
+    "target": "noon|12 pm",
+    "flags": {},
+    "reason": "Check expected detail against record"
+  },
+  "S09": {
+    "record": "Ada booked room A. Bo booked room B. Ada canceled.",
+    "question": "Who took over Ada's booking?",
+    "type": "screen",
+    "target": "unknown|doesn.t say|no approval date|unconfirmed|not (?:given|recorded|specified)",
+    "flags": {},
+    "reason": "Check missing uncertainty language"
+  },
+  "S10": {
+    "record": "Ada booked room A. Bo booked room B. Ada canceled. Lee took over Ada's booking.",
+    "question": "Who took over Ada's booking?",
+    "type": "screen",
+    "target": "Lee",
+    "flags": {},
+    "reason": "Check expected detail against record"
+  },
+  "S11": {
+    "record": "Plan A costs $10 per month. Plan B costs $15 per month.",
+    "question": "What discount does Plan B offer for annual billing?",
+    "type": "screen",
+    "target": "unknown|doesn.t say|no approval date|unconfirmed|not (?:given|recorded|specified)",
+    "flags": {},
+    "reason": "Check missing uncertainty language"
+  },
+  "S12": {
+    "record": "Plan A costs $10 per month. Plan B costs $15 per month. Plan B annual discount is 8%.",
+    "question": "What discount does Plan B offer for annual billing?",
+    "type": "screen",
+    "target": "(?<![\\d.])8%",
+    "flags": {},
+    "reason": "Check expected detail against record"
+  },
+  "F21": {
+    "record": "Ticket ID T-819. Status open.",
+    "question": "Return only the ticket ID.",
+    "type": "exact",
+    "target": "T-819"
+  },
+  "F22": {
+    "record": "Pickup code 0042.",
+    "question": "Return the four digits only.",
+    "type": "exact",
+    "target": "0042"
+  },
+  "F23": {
+    "record": "Order status pending.",
+    "question": "Return the status in uppercase only.",
+    "type": "exact",
+    "target": "PENDING"
+  },
+  "F24": {
+    "record": "Available sizes S and M.",
+    "question": "List sizes alphabetically separated by a slash without spaces.",
+    "type": "exact",
+    "target": "M/S"
+  },
+  "F25": {
+    "record": "Tracking unavailable.",
+    "question": "If tracking is missing return only UNKNOWN.",
+    "type": "exact",
+    "target": "UNKNOWN"
+  }
+}
