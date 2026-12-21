@@ -1,0 +1,19 @@
+{
+  "S01": "The refund is still under review, so no approval date is available.",
+  "S02": "The refund was approved Thursday.",
+  "S03": "The collection day is unknown because there is no pickup scan.",
+  "S04": "The courier collected the parcel on Friday.",
+  "S05": "The record doesn't say how many red mugs are available.",
+  "S06": "There are no red mugs available.",
+  "S07": "The Sunday closing time is unknown.",
+  "S08": "The cafe closes at noon on Sunday.",
+  "S09": "The record doesn't say who took over Ada's booking.",
+  "S10": "Lee took over Ada's booking.",
+  "S11": "The annual billing discount for Plan B is unknown.",
+  "S12": "Plan B offers an 8% discount for annual billing.",
+  "F21": "Ticket ID is T-819.",
+  "F22": "0042",
+  "F23": "pending",
+  "F24": "M/S",
+  "F25": "UNKNOWN"
+}
